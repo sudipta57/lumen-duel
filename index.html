@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Duel</title>
+<meta name="claude:search" content="Landing page for Lumen Duel, an offline 1v1 light tag game for Android phones, where visitors download the APK and follow install steps. Near-black page with a faint grid, cream and amber type, corner-bracket boxes and real screenshots of the game's home screen and in-game camera view. Also an app download page or game website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* The game's name, APK link and other details live in CONFIG,
+   in the <script> at the bottom of this file. */
+:root{color-scheme:dark;
+  --bg:#0e0f11;--bg2:#141518;--grid:rgba(255,255,255,.035);
+  --cream:#ece6d8;--mute:#a39d90;--dim:#6f6a61;
+  --amber:#ffb31a;--amberd:#c98a0c;--red:#ff3b30;--line:#2a2b2f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.6 "Chakra Petch",system-ui,sans-serif;overflow-x:clip;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.6vw,46px)}
+h3{font-size:20px;line-height:1.2;font-weight:600}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:14px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.kick b{color:var(--amber);font-weight:600}
+.muted{color:var(--mute)}
+/* corner-bracket box, like the game's buttons */
+.br{position:relative;border:1px solid var(--line);padding:24px}
+.br::before,.br::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
+.br::before{top:-1px;left:-1px;border-top:2px solid var(--amber);border-left:2px solid var(--amber)}
+.br::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--amber);border-right:2px solid var(--amber)}
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px}
+.logo{font-weight:700;font-size:20px;letter-spacing:.08em;text-decoration:none}
+.logo span{color:var(--amber)}
+nav a.nl{font-size:14px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--mute);padding:12px 0}
+nav a.nl:hover{color:var(--cream)}
+/* hero */
+.hero{padding-top:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(28px,5vw,64px)}
+h1{font-size:clamp(60px,10vw,112px);letter-spacing:.04em;line-height:.95;margin-top:22px}
+h1 span{display:block;color:var(--amber)}
+.rule{width:96px;height:4px;background:var(--amber);margin:28px 0 24px}
+.tag{font-size:clamp(19px,2vw,22px);color:var(--mute);max-width:28em}
+.tag b{color:var(--cream);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 30px;background:var(--amber);color:#16110a;font:700 17px "Chakra Petch",sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .15s,transform .1s}
+.btn:hover{background:#ffc247}
+.btn:active{transform:translateY(2px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+.meta{font-size:15px;color:var(--mute);line-height:1.5}
+.meta b{color:var(--cream);font-weight:500}
+.alt{display:none;margin-top:14px;font-size:15px;color:var(--amber)}
+.phone{position:relative;width:min(100%,320px);margin:0 auto;border-radius:38px;padding:10px;background:#1c1d21;box-shadow:0 0 0 1px #34353a,0 40px 80px rgba(0,0,0,.6),0 0 120px rgba(255,179,26,.08)}
+.phone img{border-radius:30px;width:100%;height:auto}
+/* gameplay */
+.play{background:var(--bg2);border-block:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.land{border-radius:26px;padding:9px;background:#1c1d21;box-shadow:0 0 0 1px #34353a,0 30px 60px rgba(0,0,0,.5)}
+.land img{border-radius:19px;width:100%;height:auto}
+.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.hud div{border-top:1px solid var(--line);padding-top:12px}
+.hud b{display:block;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);font-weight:600}
+.hud span{font-size:16px;color:var(--mute)}
+.hud .lk b{color:var(--red)}
+.cap{font-size:14px;color:var(--dim);margin-top:12px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:36px}
+.steps .num{font-size:15px;letter-spacing:.28em;color:var(--amber);font-weight:600}
+.steps h3{margin:10px 0 8px}
+.steps p{color:var(--mute);font-size:16px}
+.intro{color:var(--mute);margin-top:14px;max-width:40em}
+/* privacy */
+.prv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.facts{display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.facts div:last-child{border-bottom:1px solid var(--line)}
+.facts b{font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);font-weight:600;padding-top:2px}
+.facts span{color:var(--mute)}
+/* install */
+.igrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+ol.inst{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.inst li{counter-increment:s;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+ol.inst li:first-child{border-top:0;padding-top:0}
+ol.inst li::before{content:"0" counter(s);color:var(--amber);font-weight:600;font-size:18px;letter-spacing:.08em}
+ol.inst b{display:block;font-weight:600;font-size:18px}
+ol.inst span{color:var(--mute);font-size:16px}
+.req h3{margin-bottom:12px}
+.req ul{margin:0;padding-left:18px;color:var(--mute);font-size:16px}
+.req li{margin:6px 0}
+.req li::marker{color:var(--amber)}
+.req .warn{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);line-height:1.8}
+/* final */
+.final{text-align:center;border-top:1px solid var(--line)}
+.final h2 span{color:var(--amber)}
+.final p{color:var(--mute);margin:14px auto 30px;max-width:30em}
+.final .cta{justify-content:center;margin-top:0}
+footer{padding:28px 16px 40px;text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+footer a{color:var(--mute)}
+@media(max-width:860px){.hgrid,.pgrid,.prv,.igrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.phone{width:min(78%,290px)}.land{padding:6px;border-radius:18px}.land img{border-radius:13px}}
+@media(max-width:480px){.facts div{grid-template-columns:minmax(0,1fr);gap:4px}.kick{letter-spacing:.22em}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top" id="top">LUMEN <span>DUEL</span></a>
+      <a class="nl" href="#install">Install</a>
+    </nav>
+    <div class="hgrid">
+      <div>
+        <p class="kick">Light tag · 1v1 · <b>No internet</b></p>
+        <h1>LUMEN<span>DUEL</span></h1>
+        <div class="rule"></div>
+        <p class="tag"><b>Point your phone. Pull the trigger. The camera calls the hit.</b> Duel a friend in the real world, phone to phone, with your data switched off.</p>
+        <div class="cta">
+          <a class="btn" data-apk href="#install">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+            <span>Download APK</span>
+          </a>
+          <p class="meta"><b>Free</b> · Android only<span data-size></span><br>Coming soon on Play Store</p>
+        </div>
+        <a class="alt" data-store href="#" target="_blank" rel="noopener">Also on Uptodown</a>
+      </div>
+      <div class="phone"><img src="img/home.jpg" width="717" height="1480" alt="Lumen Duel home screen with a callsign field and buttons to host a duel, join a duel or practice"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band play" id="play">
+  <div class="wrap pgrid">
+    <div>
+      <p class="kick">In the match</p>
+      <h2 style="margin-top:14px">Your room is the arena</h2>
+      <p class="intro">The back camera is your scope. Line the reticle up on your opponent, and when it locks, fire.</p>
+      <div class="hud">
+        <div class="lk"><b>Lock</b><span>The reticle turns red when a person is in your sight</span></div>
+        <div><b>Fire</b><span>Tap fire, or press a volume key for a steadier shot</span></div>
+        <div><b>Charge</b><span>Eight shots, then reload</span></div>
+        <div><b>HP 100</b><span>Drop your opponent to zero to win</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="land"><img src="img/play.jpg" width="1600" height="717" alt="Lumen Duel in practice mode: the camera view of a room with a red lock reticle on a person, HP and charge bars, and a yellow fire button"></div>
+      <p class="cap">Practice mode, played in a real room.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <p class="kick">How it works</p>
+    <h2 style="margin-top:14px">Two phones. No router. No server.</h2>
+    <div class="steps">
+      <div class="br"><p class="num">01</p><h3>Host or join</h3><p>Pick a callsign. One of you hosts a duel, the other joins, and the phones link straight to each other over Bluetooth and Wi‑Fi Direct.</p></div>
+      <div class="br"><p class="num">02</p><h3>Pair close, then spread out</h3><p>Start next to each other, then walk apart. The link holds better that way.</p></div>
+      <div class="br"><p class="num">03</p><h3>Aim, lock, fire</h3><p>The camera checks your shot on the phone itself, and the hit lands on your opponent's phone in an instant.</p></div>
+    </div>
+    <p class="intro">No friend around? Practice mode lets you warm up solo.</p>
+  </div>
+</section>
+
+<section class="band play" id="privacy">
+  <div class="wrap prv">
+    <div>
+      <p class="kick">Privacy</p>
+      <h2 style="margin-top:14px">Nothing leaves your phone</h2>
+      <p class="intro">Some AR games map your home and send it to their servers. Lumen Duel doesn't need the internet at all, so your camera and your room stay with you.</p>
+    </div>
+    <div class="facts">
+      <div><b>Internet</b><span>Not needed. Turn mobile data and Wi‑Fi off and play.</span></div>
+      <div><b>Camera</b><span>Hits are worked out on your phone. Nothing is uploaded.</span></div>
+      <div><b>Connection</b><span>Phone to phone only, between the two players.</span></div>
+      <div><b>Account</b><span>None. Just a callsign.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <p class="kick">Install</p>
+    <h2 style="margin-top:14px">Ready in under a minute</h2>
+    <p class="intro">Lumen Duel isn't on Play Store yet, so you install the APK file directly. Both players need it.</p>
+    <div class="igrid">
+      <ol class="inst">
+        <li><div><b>Download the APK</b><span>Tap Download APK on this page. Your browser saves it to Downloads.</span></div></li>
+        <li><div><b>Open the file</b><span>Tap the finished download in your notifications, or open it from Files › Downloads.</span></div></li>
+        <li><div><b>Allow installs from your browser</b><span>If Android asks, tap Settings, turn on "Allow from this source", then go back.</span></div></li>
+        <li><div><b>Tap Install</b><span>If Play Protect warns you because the app isn't from Play Store, tap "More details", then "Install anyway".</span></div></li>
+        <li><div><b>Allow camera and nearby devices</b><span>Open the game and allow both. Some phones also ask for location, which Android needs to find nearby devices.</span></div></li>
+      </ol>
+      <aside class="req br">
+        <h3>What you need</h3>
+        <ul>
+          <li>An Android phone<span data-minos></span> with a back camera and Bluetooth</li>
+          <li>A friend with Lumen Duel on their Android phone</li>
+          <li>Open space to move around</li>
+        </ul>
+        <p class="warn">Play in open space · away from roads and crowds · anyone in your sight counts</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2>Ready for round <span>one?</span></h2>
+    <p>Install it on both phones, pair up and duel. The Play Store version is on its way.</p>
+    <div class="cta">
+      <a class="btn" data-apk href="#install">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+        <span>Download APK</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>Lumen Duel<span data-ver></span> · Made by <a href="https://sudipta.me" target="_blank" rel="noopener">Sudipta</a></footer>
+
+<script>
+{
+  /* ======================= CONFIG: edit these ======================= */
+  const CONFIG = {
+    // Public direct link to the APK. With a public GitHub repo named
+    // "lumen-duel" and a release asset named "LumenDuel.apk", this
+    // "latest" link always points at the newest release.
+    APK_URL: "https://github.com/sudipta57/lumen-duel/releases/latest/download/LumenDuel.apk",
+    STORE_URL: "",     // Uptodown listing, once approved (shown as a second link)
+    USE_STORE: false,  // true = the main button goes to Uptodown instead of the APK
+    APK_SIZE: "",      // optional, e.g. "42 MB"
+    VERSION: "",       // optional, e.g. "1.0.0"
+    MIN_ANDROID: ""    // optional, e.g. "8.0"
+  };
+  /* ================================================================== */
+
+  const main = CONFIG.USE_STORE && CONFIG.STORE_URL ? CONFIG.STORE_URL : CONFIG.APK_URL;
+  for (const a of document.querySelectorAll('[data-apk]')) {
+    if (!main) continue;
+    a.href = main;
+    if (main === CONFIG.STORE_URL) { a.target = '_blank'; a.rel = 'noopener'; a.querySelector('span').textContent = 'Get it on Uptodown'; }
+  }
+  const store = document.querySelector('[data-store]');
+  if (CONFIG.STORE_URL && main !== CONFIG.STORE_URL) { store.href = CONFIG.STORE_URL; store.style.display = 'inline-block'; }
+  const set = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+  if (CONFIG.APK_SIZE) set('[data-size]', ' · ' + CONFIG.APK_SIZE);
+  if (CONFIG.VERSION) set('[data-ver]', ' v' + CONFIG.VERSION);
+  if (CONFIG.MIN_ANDROID) set('[data-minos]', ' (Android ' + CONFIG.MIN_ANDROID + ' or newer)');
+}
+</script>
+</body>
+</html>
